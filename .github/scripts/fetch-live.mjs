@@ -2,7 +2,8 @@
 // and live/trains.json (today's trains at Dajia station, TDX). Keys come from Actions secrets; each part is skipped without its key.
 // A failed fetch keeps the previous file and only logs a warning. Data: 中央氣象署開放資料平臺; 交通部 TDX (政府資料開放授權條款-第1版).
 import fs from 'node:fs';
-const { CWA_API_KEY, TDX_CLIENT_ID, TDX_CLIENT_SECRET } = process.env;
+const env = k => (process.env[k] || '').trim(); // pasted secrets often carry a trailing newline or space
+const CWA_API_KEY = env('CWA_API_KEY'), TDX_CLIENT_ID = env('TDX_CLIENT_ID'), TDX_CLIENT_SECRET = env('TDX_CLIENT_SECRET');
 const ORIGIN = { lat: 24.3529, lon: 120.6312 };
 fs.mkdirSync('live', { recursive: true });
 const save = (name, data) => fs.writeFileSync(`live/${name}.json`, JSON.stringify(data) + '\n');
@@ -28,8 +29,10 @@ async function weather() {
 async function trains() {
   if (!TDX_CLIENT_ID || !TDX_CLIENT_SECRET) return console.log('trains: no TDX secrets, skipped');
   const today = taipeiDate(); const have = read('trains'); if (have && have.date === today && have.trains?.length) return console.log('trains: already have', today);
-  const tok = await getJSON('https://tdx.transportdata.tw/auth/realms/TDXConnect/protocol/openid-connect/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+  const tr = await fetch('https://tdx.transportdata.tw/auth/realms/TDXConnect/protocol/openid-connect/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ grant_type: 'client_credentials', client_id: TDX_CLIENT_ID, client_secret: TDX_CLIENT_SECRET }) });
+  if (!tr.ok) { let why = ''; try { const e = await tr.json(); why = [e.error, e.error_description].filter(Boolean).join(': '); } catch {} throw new Error(`trains: TDX token refused (HTTP ${tr.status}${why ? ', ' + why : ''}; client id length ${TDX_CLIENT_ID.length}, secret length ${TDX_CLIENT_SECRET.length})`); }
+  const tok = await tr.json();
   const H = { headers: { authorization: `Bearer ${tok.access_token}` } }; const base = 'https://tdx.transportdata.tw/api/basic/v3/Rail/TRA';
   const st = await getJSON(`${base}/Station?%24filter=${encodeURIComponent("StationName/Zh_tw eq '大甲'")}&%24format=JSON`, H); const id = st?.Stations?.[0]?.StationID; if (!id) throw new Error('trains: station id not found');
   const tt = await getJSON(`${base}/DailyStationTimetable/Today/Station/${id}?%24format=JSON`, H);
