@@ -47,6 +47,8 @@ html,body{margin:0;height:100%;background:#0b0f14;color:var(--ink);font-family:"
 #tSw{right:calc(100px + var(--sar));bottom:calc(104px + var(--sab));width:54px;height:54px}
 #tCall{right:calc(164px + var(--sar));bottom:calc(98px + var(--sab));width:50px;height:50px;font-size:12px}
 #tHorn{right:calc(204px + var(--sar));bottom:calc(30px + var(--sab));width:50px;height:50px;font-size:12px}
+#tBeam{right:calc(270px + var(--sar));bottom:calc(30px + var(--sab));width:50px;height:50px;font-size:12px}
+#tBeam.on{background:rgba(40,110,230,.55);border-color:#7fb0ff}
 /* screens */
 .screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal));background:linear-gradient(180deg,rgba(6,9,13,.25),rgba(6,9,13,.72));overflow:auto}
 .screen.on{display:flex}
@@ -70,7 +72,11 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
 @media (max-height:480px){#info{font-size:12px;padding:6px 10px}#info b{font-size:17px}#map{width:104px;height:104px}#menuBtn{top:calc(128px + var(--sat))}#spd{font-size:30px}#dash{padding:6px 12px;bottom:calc(8px + var(--sab))}#rpmw{width:90px}#prompt{bottom:calc(72px + var(--sab))}#sub{bottom:calc(108px + var(--sab));font-size:15px}h1{font-size:24px}.card{padding:16px}}
 @media (pointer:coarse){#dash{left:calc(190px + var(--sal));transform:none}.keys{display:none}}
 /* portrait phones: the speedometer sat on top of the brake button (owner's video, 12/03) - move it under the info panel */
-@media (pointer:coarse) and (orientation:portrait){#dash{left:calc(12px + var(--sal));bottom:auto;top:calc(136px + var(--sat))}}
+@media (pointer:coarse) and (orientation:portrait){#dash{left:calc(12px + var(--sal));bottom:auto;top:calc(136px + var(--sat))}#map{width:112px;height:112px}#menuBtn{top:calc(136px + var(--sat))}#obj{top:calc(200px + var(--sat));left:calc(12px + var(--sal));transform:none;max-width:calc(100vw - 80px)}
+  /* portrait: the rarer buttons stack on the right, prompt and subtitles sit above the controls (they covered 呼叫 / 切換, owner's photo 12/03) */
+  #tSw{right:calc(30px + var(--sar));bottom:calc(200px + var(--sab))}#tCall{right:calc(32px + var(--sar));bottom:calc(264px + var(--sab))}#tBeam{right:calc(32px + var(--sar));bottom:calc(324px + var(--sab))}
+  #prompt{left:calc(12px + var(--sal));transform:none;bottom:calc(176px + var(--sab));max-width:calc(100vw - 120px);white-space:normal}
+  #sub{left:calc(12px + var(--sal));transform:none;bottom:calc(236px + var(--sab));max-width:calc(100vw - 120px);text-align:left}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -92,7 +98,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
 
 <div id="touch">
   <div id="stick"><div id="knob"></div></div>
-  <button class="tb" id="tGas">油門</button><button class="tb" id="tBrk">煞車</button><button class="tb" id="tUse">上車</button><button class="tb" id="tSw">切換</button><button class="tb" id="tCall">呼叫</button><button class="tb" id="tHorn">喇叭</button>
+  <button class="tb" id="tGas">油門</button><button class="tb" id="tBrk">煞車</button><button class="tb" id="tUse">上車</button><button class="tb" id="tSw">切換</button><button class="tb" id="tCall">呼叫</button><button class="tb" id="tHorn">喇叭</button><button class="tb" id="tBeam">遠光</button>
 </div>
 
 <div id="title" class="screen"><div class="card panel">
@@ -117,6 +123,6 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
   <button class="b pri" id="resume">繼續</button>
   <div class="fine" id="diag"></div>
 </div></div>
-<script type="module" src="./game.js?v=81924faa1e"></script>
+<script type="module" src="./game.js?v=af758cdc6e"></script>
 </body>
 </html>
