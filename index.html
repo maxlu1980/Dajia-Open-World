@@ -69,6 +69,8 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
 #load .bar{width:200px;height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}#load .bar i{display:block;height:100%;width:10%;background:var(--accent);transition:width .3s}
 @media (max-height:480px){#info{font-size:12px;padding:6px 10px}#info b{font-size:17px}#map{width:104px;height:104px}#menuBtn{top:calc(128px + var(--sat))}#spd{font-size:30px}#dash{padding:6px 12px;bottom:calc(8px + var(--sab))}#rpmw{width:90px}#prompt{bottom:calc(72px + var(--sab))}#sub{bottom:calc(108px + var(--sab));font-size:15px}h1{font-size:24px}.card{padding:16px}}
 @media (pointer:coarse){#dash{left:calc(190px + var(--sal));transform:none}.keys{display:none}}
+/* portrait phones: the speedometer sat on top of the brake button (owner's video, 12/03) - move it under the info panel */
+@media (pointer:coarse) and (orientation:portrait){#dash{left:calc(12px + var(--sal));bottom:auto;top:calc(136px + var(--sat))}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -115,6 +117,6 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
   <button class="b pri" id="resume">繼續</button>
   <div class="fine" id="diag"></div>
 </div></div>
-<script type="module" src="./game.js?v=6d8445ebe3"></script>
+<script type="module" src="./game.js?v=81924faa1e"></script>
 </body>
 </html>
