@@ -17,6 +17,7 @@ html,body{margin:0;height:100%;background:#0b0f14;color:var(--ink);font-family:"
 #info b{font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
 #info .live{display:inline-block;font-size:10px;padding:1px 6px;border-radius:9px;margin-left:6px;vertical-align:3px;background:#2e7d4f}
 #info .live.off{background:#6b5a2a}
+#perf{color:var(--dim);font-size:10.5px;line-height:1.35;font-variant-numeric:tabular-nums;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bond{margin-top:6px;font-size:12px;color:var(--dim)}
 #bond .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.15);margin-top:3px;overflow:hidden}
 #bond .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8a7a,#ffc36b)}
@@ -71,8 +72,8 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
 #load .bar{width:200px;height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}#load .bar i{display:block;height:100%;width:10%;background:var(--accent);transition:width .3s}
 @media (max-height:480px){#info{font-size:12px;padding:6px 10px}#info b{font-size:17px}#map{width:104px;height:104px}#menuBtn{top:calc(128px + var(--sat))}#spd{font-size:30px}#dash{padding:6px 12px;bottom:calc(8px + var(--sab))}#rpmw{width:90px}#prompt{bottom:calc(72px + var(--sab))}#sub{bottom:calc(108px + var(--sab));font-size:15px}h1{font-size:24px}.card{padding:16px}}
 @media (pointer:coarse){#dash{left:calc(190px + var(--sal));transform:none}.keys{display:none}}
-/* portrait phones: the speedometer sat on top of the brake button (owner's video, 12/03) - move it under the info panel */
-@media (pointer:coarse) and (orientation:portrait){#dash{left:calc(12px + var(--sal));bottom:auto;top:calc(136px + var(--sat))}#map{width:112px;height:112px}#menuBtn{top:calc(136px + var(--sat))}#obj{top:calc(200px + var(--sat));left:calc(12px + var(--sal));transform:none;max-width:calc(100vw - 80px)}
+/* portrait phones: the speedometer sat on top of the brake button (owner's video, 12/03) - move it under the info panel (lower since v0.2.1: the panel has a performance line) */
+@media (pointer:coarse) and (orientation:portrait){#dash{left:calc(12px + var(--sal));bottom:auto;top:calc(154px + var(--sat))}#perf{font-size:9.5px;white-space:normal}#map{width:112px;height:112px}#menuBtn{top:calc(136px + var(--sat))}#obj{top:calc(218px + var(--sat));left:calc(12px + var(--sal));transform:none;max-width:calc(100vw - 80px)}
   /* portrait: the rarer buttons stack on the right, prompt and subtitles sit above the controls (they covered 呼叫 / 切換, owner's photo 12/03) */
   #tSw{right:calc(30px + var(--sar));bottom:calc(200px + var(--sab))}#tCall{right:calc(32px + var(--sar));bottom:calc(264px + var(--sab))}#tBeam{right:calc(32px + var(--sar));bottom:calc(324px + var(--sab))}
   #prompt{left:calc(12px + var(--sal));transform:none;bottom:calc(176px + var(--sab));max-width:calc(100vw - 120px);white-space:normal}
@@ -85,7 +86,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
 <div id="load"><div>載入大發路…</div><div class="bar"><i id="loadbar"></i></div></div>
 
 <div id="hud">
-  <div id="info" class="panel"><div><b id="clock">--:--</b><span id="live" class="live off">離線</span></div><div id="wx">—</div><div id="astro" style="color:var(--dim);font-size:12px"></div>
+  <div id="info" class="panel"><div><b id="clock">--:--</b><span id="live" class="live off">離線</span></div><div id="wx">—</div><div id="astro" style="color:var(--dim);font-size:12px"></div><div id="perf" title="即時效能：每秒畫格、平均畫格時間（最慢一格，毫秒）、解析度倍率、繪製次數、三角面數"></div>
     <div id="bond"><span id="bondText">Lucas ♥ Lucia</span><div class="bar"><i id="bondBar"></i></div></div></div>
   <div id="obj" class="panel"></div>
   <div id="mapwrap" class="panel"><canvas id="map" width="264" height="264"></canvas></div>
@@ -123,6 +124,6 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
   <button class="b pri" id="resume">繼續</button>
   <div class="fine" id="diag"></div>
 </div></div>
-<script type="module" src="./game.js?v=c66ac1f4fb"></script>
+<script type="module" src="./game.js?v=d228562b18"></script>
 </body>
 </html>
