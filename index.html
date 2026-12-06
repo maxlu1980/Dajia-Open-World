@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0f14">
 <title>大甲開放世界</title>
 <style>
-:root{--ink:#eef2f6;--dim:#a9b4c0;--panel:rgba(12,16,22,.62);--line:rgba(255,255,255,.14);--accent:#ffb347;--blue:#4c8fe0;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+:root{--ink:#eef2f6;--dim:#a9b4c0;--panel:rgba(12,16,22,.62);--line:rgba(255,255,255,.14);--accent:#ffb347;--blue:#4c8fe0;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--tu:6.3px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0b0f14;color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -23,7 +23,7 @@ html,body{margin:0;height:100%;background:#0b0f14;color:var(--ink);font-family:"
 #bond .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8a7a,#ffc36b)}
 #mapwrap{position:absolute;right:calc(12px + var(--sar));top:calc(10px + var(--sat));padding:6px;border-radius:50%}
 #map{display:block;width:132px;height:132px;border-radius:50%}
-#menuBtn{position:absolute;right:calc(18px + var(--sar));top:calc(158px + var(--sat));pointer-events:auto;width:44px;height:44px;border-radius:50%;font-size:20px;color:var(--ink);background:var(--panel);border:1px solid var(--line)}
+#menuBtn{position:absolute;right:calc(var(--tu) * 4 + var(--sar));top:calc(158px + var(--sat));pointer-events:auto;width:max(44px,calc(var(--tu) * 9.6));height:max(44px,calc(var(--tu) * 9.6));border-radius:50%;font-size:20px;color:var(--ink);background:var(--panel);border:1px solid var(--line)}
 #obj{position:absolute;left:50%;top:calc(10px + var(--sat));transform:translateX(-50%);padding:7px 14px;font-size:13px;max-width:44vw;text-align:center;display:none}
 #dash{position:absolute;left:50%;bottom:calc(14px + var(--sab));transform:translateX(-50%);padding:8px 16px;display:none;align-items:center;gap:14px}
 #dash.on{display:flex}
@@ -38,19 +38,20 @@ html,body{margin:0;height:100%;background:#0b0f14;color:var(--ink);font-family:"
 /* touch controls */
 #touch{position:fixed;inset:0;pointer-events:none;display:none}
 #touch.on{display:block}
-#stick{position:absolute;left:calc(22px + var(--sal));bottom:calc(22px + var(--sab));width:132px;height:132px;border-radius:50%;border:2px solid var(--line);background:rgba(12,16,22,.35);pointer-events:auto;touch-action:none}
-#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.5)}
-.tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;border:2px solid var(--line);background:rgba(12,16,22,.45);color:var(--ink);font-size:13px;font-weight:600;display:grid;place-items:center;font-family:inherit}
+/* touch controls are sized and placed in millimetres: --tu = CSS px per mm for the device (ui.js; D-056, project/specs/touch-ergonomics.md) */
+#stick{position:absolute;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 4 + var(--sab));width:calc(var(--tu) * 30);height:calc(var(--tu) * 30);border-radius:50%;border:2px solid var(--line);background:rgba(12,16,22,.35);pointer-events:auto;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:calc(var(--tu) * 12);height:calc(var(--tu) * 12);margin:calc(var(--tu) * -6);border-radius:50%;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.5)}
+.tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;border:2px solid var(--line);background:rgba(12,16,22,.45);color:var(--ink);font-size:max(12px,calc(var(--tu) * 2.2));font-weight:600;display:grid;place-items:center;font-family:inherit;width:calc(var(--tu) * 10);height:calc(var(--tu) * 10)}
 .tb.act{background:rgba(255,179,71,.45)}
-#tGas{right:calc(22px + var(--sar));bottom:calc(26px + var(--sab));width:92px;height:92px;font-size:15px}
-#tBrk{right:calc(124px + var(--sar));bottom:calc(20px + var(--sab));width:72px;height:72px}
-#tUse{right:calc(30px + var(--sar));bottom:calc(130px + var(--sab));width:60px;height:60px}
-#tSw{right:calc(118px + var(--sar));bottom:calc(104px + var(--sab));width:54px;height:54px}
-#tCall{right:calc(182px + var(--sar));bottom:calc(98px + var(--sab));width:50px;height:50px;font-size:12px}
-#tHorn{right:calc(204px + var(--sar));bottom:calc(30px + var(--sab));width:50px;height:50px;font-size:12px}
-#tBeam{right:calc(270px + var(--sar));bottom:calc(30px + var(--sab));width:50px;height:50px;font-size:12px}
+#tGas{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 5 + var(--sab));width:calc(var(--tu) * 16);height:calc(var(--tu) * 16);font-size:max(14px,calc(var(--tu) * 2.6))}
+#tBrk{right:calc(var(--tu) * 23 + var(--sar));bottom:calc(var(--tu) * 4 + var(--sab));width:calc(var(--tu) * 14);height:calc(var(--tu) * 14)}
+#tUse{right:calc(var(--tu) * 5 + var(--sar));bottom:calc(var(--tu) * 24 + var(--sab));width:calc(var(--tu) * 12);height:calc(var(--tu) * 12)}
+#tSw{right:calc(var(--tu) * 21 + var(--sar));bottom:calc(var(--tu) * 22 + var(--sab))}
+#tCall{right:calc(var(--tu) * 34 + var(--sar));bottom:calc(var(--tu) * 24 + var(--sab))}
+#tHorn{right:calc(var(--tu) * 40 + var(--sar));bottom:calc(var(--tu) * 11 + var(--sab))}
+#tBeam{right:calc(var(--tu) * 53 + var(--sar));bottom:calc(var(--tu) * 11 + var(--sab))}
 #tBeam.on{background:rgba(40,110,230,.55);border-color:#7fb0ff}
-#tEng{right:calc(30px + var(--sar));bottom:calc(200px + var(--sab));width:54px;height:54px;font-size:12px}
+#tEng{right:calc(var(--tu) * 34 + var(--sar));bottom:calc(var(--tu) * 37 + var(--sab))}
 /* screens */
 .screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal));background:linear-gradient(180deg,rgba(6,9,13,.25),rgba(6,9,13,.72));overflow:auto}
 .screen.on{display:flex}
@@ -72,15 +73,16 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
 #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#0b0f14;font-size:14px;color:var(--dim);z-index:5}
 #load .bar{width:200px;height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}#load .bar i{display:block;height:100%;width:10%;background:var(--accent);transition:width .3s}
 /* short landscape phones (12/04, D-022): objective and subtitles to the right of the info panel, the prompt between the stick and the buttons */
-@media (max-height:480px){#tEng{right:calc(100px + var(--sar));bottom:calc(166px + var(--sab))}#tHorn{right:calc(182px + var(--sar));bottom:calc(156px + var(--sab))}#tBeam{right:calc(242px + var(--sar));bottom:calc(98px + var(--sab))}#obj{left:calc(318px + var(--sal));transform:none;max-width:calc(100vw - 458px)}
-  #sub{left:calc(318px + var(--sal));transform:none;bottom:auto;top:calc(76px + var(--sat));max-width:calc(100vw - 458px);text-align:left}#prompt{left:calc(170px + var(--sal));transform:none;bottom:calc(76px + var(--sab));max-width:calc(100vw - 500px);white-space:normal}#info{font-size:12px;padding:6px 10px}#info b{font-size:17px}#map{width:104px;height:104px}#menuBtn{top:calc(128px + var(--sat))}#spd{font-size:30px}#dash{padding:6px 12px;bottom:calc(8px + var(--sab))}#rpmw{width:90px}#sub{font-size:15px}h1{font-size:24px}.card{padding:16px}}
-@media (pointer:coarse){#dash{left:calc(190px + var(--sal));transform:none}.keys{display:none}}
+@media (max-height:480px){#obj{left:calc(318px + var(--sal));transform:none;max-width:calc(100vw - 318px - var(--tu) * 35 - var(--sal) - var(--sar))}
+  #sub{left:calc(318px + var(--sal));transform:none;bottom:auto;top:calc(76px + var(--sat));max-width:calc(100vw - 318px - var(--tu) * 48 - var(--sal) - var(--sar));text-align:left}#prompt{left:calc(var(--tu) * 37 + var(--sal));transform:none;bottom:calc(var(--tu) * 24 + var(--sab));max-width:calc(100vw - var(--tu) * 84 - var(--sal) - var(--sar));white-space:normal}#info{font-size:12px;padding:6px 10px}#info b{font-size:17px}#map{width:104px;height:104px}#menuBtn{top:calc(var(--tu) * 3.5 + var(--sat));right:calc(var(--tu) * 22 + var(--sar))}#spd{font-size:30px}#dash{padding:6px 12px;bottom:calc(8px + var(--sab))}#rpmw{width:72px}#sub{font-size:15px}h1{font-size:24px}.card{padding:16px}}
+@media (pointer:coarse){#dash{left:calc(var(--tu) * 37 + var(--sal));transform:none}.keys{display:none}}
 /* portrait phones: the speedometer sat on top of the brake button (owner's video, 12/03) - move it under the info panel (lower since v0.2.1: the panel has a performance line) */
 @media (pointer:coarse) and (orientation:portrait){#dash{left:calc(12px + var(--sal));bottom:auto;top:calc(154px + var(--sat))}#perf{font-size:9.5px;white-space:normal}#map{width:112px;height:112px}#menuBtn{top:calc(136px + var(--sat))}#obj{top:calc(218px + var(--sat));left:calc(12px + var(--sal));transform:none;max-width:calc(100vw - 80px)}
   /* portrait: the rarer buttons stack on the right, prompt and subtitles sit above the controls (they covered 呼叫 / 切換, owner's photo 12/03) */
-  #tSw{right:calc(30px + var(--sar));bottom:calc(200px + var(--sab))}#tCall{right:calc(32px + var(--sar));bottom:calc(264px + var(--sab))}#tBeam{right:calc(32px + var(--sar));bottom:calc(324px + var(--sab))}#tEng{right:calc(104px + var(--sar));bottom:calc(122px + var(--sab))}
-  #prompt{left:calc(12px + var(--sal));transform:none;bottom:calc(176px + var(--sab));max-width:calc(100vw - 120px);white-space:normal}
-  #sub{left:calc(12px + var(--sal));transform:none;bottom:calc(236px + var(--sab));max-width:calc(100vw - 120px);text-align:left}}
+  #tGas{bottom:calc(var(--tu) * 4 + var(--sab))}#tBrk{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 23 + var(--sab))}#tSw{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 40 + var(--sab))}#tCall{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 53 + var(--sab))}
+  #tUse{right:calc(var(--tu) * 22 + var(--sar));bottom:calc(var(--tu) * 40 + var(--sab))}#tEng{right:calc(var(--tu) * 18 + var(--sar));bottom:calc(var(--tu) * 55 + var(--sab))}#tHorn{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 37 + var(--sab))}#tBeam{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 50 + var(--sab))}#rpmw{width:84px}
+  #prompt{left:calc(var(--tu) * 4 + var(--sal));transform:none;bottom:calc(var(--tu) * 68 + var(--sab));max-width:calc(100vw - var(--tu) * 8 - var(--sal) - var(--sar));white-space:normal}
+  #sub{left:calc(var(--tu) * 4 + var(--sal));transform:none;bottom:calc(var(--tu) * 78 + var(--sab));max-width:calc(100vw - var(--tu) * 22 - var(--sal) - var(--sar));text-align:left}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -127,6 +129,6 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
   <button class="b pri" id="resume">繼續</button>
   <div class="fine" id="diag"></div>
 </div></div>
-<script type="module" src="./game.js?v=c956be25da"></script>
+<script type="module" src="./game.js?v=9d1d57c8e0"></script>
 </body>
 </html>
