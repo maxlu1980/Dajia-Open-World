@@ -52,6 +52,16 @@ html,body{margin:0;height:100%;background:#0b0f14;color:var(--ink);font-family:"
 #tBeam{right:calc(var(--tu) * 53 + var(--sar));bottom:calc(var(--tu) * 11 + var(--sab))}
 #tBeam.on{background:rgba(40,110,230,.55);border-color:#7fb0ff}
 #tEng{right:calc(var(--tu) * 34 + var(--sar));bottom:calc(var(--tu) * 37 + var(--sab))}
+/* the dog buttons (D-060): on foot only, in the places of 油門 / 煞車 / 喇叭, which are hidden on foot */
+#tBall{display:none;right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 5 + var(--sab));width:calc(var(--tu) * 14);height:calc(var(--tu) * 14)}
+#tTreat{display:none;right:calc(var(--tu) * 21 + var(--sar));bottom:calc(var(--tu) * 4 + var(--sab));width:calc(var(--tu) * 12);height:calc(var(--tu) * 12)}
+#tMeal{display:none;right:calc(var(--tu) * 36 + var(--sar));bottom:calc(var(--tu) * 6 + var(--sab));width:calc(var(--tu) * 11);height:calc(var(--tu) * 11)}
+/* the dog nearby: name, how close, how full, how playful */
+#dogc{position:absolute;left:50%;top:calc(100px + var(--sat));transform:translateX(-50%);padding:6px 12px;font-size:12px;line-height:1.45;width:min(240px,60vw);display:none}
+#dogc b{font-size:14px;margin-right:6px}#dogc .lv{color:var(--accent);font-weight:600}
+#dogc .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.15);margin:3px 0 2px;overflow:hidden}#dogc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fd3a0,#ffc36b)}
+#dogc small{color:var(--dim);font-size:11px}
+#dogList .dg{padding:8px 0;border-top:1px solid var(--line)}#dogList .dg b{margin-right:8px}#dogList .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin:4px 0;overflow:hidden}#dogList .bar i{display:block;height:100%;background:linear-gradient(90deg,#7fd3a0,#ffc36b)}#dogList small{color:var(--dim)}
 /* screens */
 .screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal));background:linear-gradient(180deg,rgba(6,9,13,.25),rgba(6,9,13,.72));overflow:auto}
 .screen.on{display:flex}
@@ -73,16 +83,18 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
 #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#0b0f14;font-size:14px;color:var(--dim);z-index:5}
 #load .bar{width:200px;height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}#load .bar i{display:block;height:100%;width:10%;background:var(--accent);transition:width .3s}
 /* short landscape phones (12/04, D-022): objective and subtitles to the right of the info panel, the prompt between the stick and the buttons */
-@media (max-height:480px){#obj{left:calc(318px + var(--sal));transform:none;max-width:calc(100vw - 318px - var(--tu) * 35 - var(--sal) - var(--sar))}
+@media (max-height:480px){#dogc{display:none!important}#obj{left:calc(318px + var(--sal));transform:none;max-width:calc(100vw - 318px - var(--tu) * 35 - var(--sal) - var(--sar))}
   #sub{left:calc(318px + var(--sal));transform:none;bottom:auto;top:calc(76px + var(--sat));max-width:calc(100vw - 318px - var(--tu) * 48 - var(--sal) - var(--sar));text-align:left}#prompt{left:calc(var(--tu) * 37 + var(--sal));transform:none;bottom:calc(var(--tu) * 24 + var(--sab));max-width:calc(100vw - var(--tu) * 84 - var(--sal) - var(--sar));white-space:normal}#info{font-size:12px;padding:6px 10px}#info b{font-size:17px}#map{width:104px;height:104px}#menuBtn{top:calc(var(--tu) * 3.5 + var(--sat));right:calc(var(--tu) * 22 + var(--sar))}#spd{font-size:30px}#dash{padding:6px 12px;bottom:calc(8px + var(--sab))}#rpmw{width:72px}#sub{font-size:15px}h1{font-size:24px}.card{padding:16px}}
 @media (pointer:coarse){#dash{left:calc(var(--tu) * 37 + var(--sal));transform:none}.keys{display:none}}
 /* portrait phones: the speedometer sat on top of the brake button (owner's video, 12/03) - move it under the info panel (lower since v0.2.1: the panel has a performance line) */
 @media (pointer:coarse) and (orientation:portrait){#dash{left:calc(12px + var(--sal));bottom:auto;top:calc(154px + var(--sat))}#perf{font-size:9.5px;white-space:normal}#map{width:112px;height:112px}#menuBtn{top:calc(136px + var(--sat))}#obj{top:calc(218px + var(--sat));left:calc(12px + var(--sal));transform:none;max-width:calc(100vw - 80px)}
   /* portrait: the rarer buttons stack on the right, prompt and subtitles sit above the controls (they covered 呼叫 / 切換, owner's photo 12/03) */
   #tGas{bottom:calc(var(--tu) * 4 + var(--sab))}#tBrk{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 23 + var(--sab))}#tSw{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 40 + var(--sab))}#tCall{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 53 + var(--sab))}
-  #tUse{right:calc(var(--tu) * 22 + var(--sar));bottom:calc(var(--tu) * 40 + var(--sab))}#tEng{right:calc(var(--tu) * 18 + var(--sar));bottom:calc(var(--tu) * 55 + var(--sab))}#tHorn{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 37 + var(--sab))}#tBeam{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 50 + var(--sab))}#rpmw{width:84px}
+  #tUse{right:calc(var(--tu) * 22 + var(--sar));bottom:calc(var(--tu) * 40 + var(--sab))}#tEng{right:calc(var(--tu) * 18 + var(--sar));bottom:calc(var(--tu) * 55 + var(--sab))}#tBall{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 4 + var(--sab))}#tTreat{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 23 + var(--sab))}#tMeal{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 37 + var(--sab));width:calc(var(--tu) * 12);height:calc(var(--tu) * 12)}#dogc{left:calc(12px + var(--sal));transform:none;top:calc(154px + var(--sat))}#tHorn{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 37 + var(--sab))}#tBeam{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 50 + var(--sab))}#rpmw{width:84px}
   #prompt{left:calc(var(--tu) * 4 + var(--sal));transform:none;bottom:calc(var(--tu) * 68 + var(--sab));max-width:calc(100vw - var(--tu) * 8 - var(--sal) - var(--sar));white-space:normal}
   #sub{left:calc(var(--tu) * 4 + var(--sal));transform:none;bottom:calc(var(--tu) * 78 + var(--sab));max-width:calc(100vw - var(--tu) * 22 - var(--sal) - var(--sar));text-align:left}}
+/* phones: no room for the dog's card - its name, level and bond are in the prompt (game.js) and the full numbers in the menu */
+@media (pointer:coarse) and (orientation:portrait) and (max-width:600px){#dogc{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -97,6 +109,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
   <div id="mapwrap" class="panel"><canvas id="map" width="264" height="264"></canvas></div>
   <button id="menuBtn" aria-label="選單">☰</button>
   <div id="toast" class="panel"></div>
+  <div id="dogc" class="panel"><div><b id="dogcName"></b><span class="lv" id="dogcLv"></span></div><div class="bar"><i id="dogcBar"></i></div><small id="dogcLine"></small></div>
   <div id="sub"></div>
   <div id="prompt" class="panel"></div>
   <div id="dash" class="panel"><div><span id="spd">0</span> <small>km/h</small></div><div id="gear">1</div><div id="rpmw"><div id="rpm"><i id="rpmBar"></i></div><small id="rpmText">0 rpm</small></div></div>
@@ -104,7 +117,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
 
 <div id="touch">
   <div id="stick"><div id="knob"></div></div>
-  <button class="tb" id="tGas">油門</button><button class="tb" id="tBrk">煞車</button><button class="tb" id="tUse">上車</button><button class="tb" id="tEng" style="display:none">旋鈕</button><button class="tb" id="tSw">切換</button><button class="tb" id="tCall">呼叫</button><button class="tb" id="tHorn">喇叭</button><button class="tb" id="tBeam">遠光</button>
+  <button class="tb" id="tGas">油門</button><button class="tb" id="tBrk">煞車</button><button class="tb" id="tUse">上車</button><button class="tb" id="tEng" style="display:none">旋鈕</button><button class="tb" id="tSw">切換</button><button class="tb" id="tCall">呼叫</button><button class="tb" id="tHorn">喇叭</button><button class="tb" id="tBeam">遠光</button><button class="tb" id="tBall">丟球</button><button class="tb" id="tTreat">零食</button><button class="tb" id="tMeal">倒飯</button>
 </div>
 
 <div id="title" class="screen"><div class="card panel">
@@ -112,7 +125,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
   <div class="row"><div>畫質<small id="devline">偵測硬體中…</small></div><select id="qsel"><option value="low">省電</option><option value="medium">標準</option><option value="high">高</option><option value="ultra">極致</option></select></div>
   <div class="row"><div>此刻的大甲<small id="nowline">取得即時天氣中…</small></div></div>
   <button class="b pri" id="start">開始</button>
-  <div class="keys"><kbd>W A S D</kbd> 移動／油門轉向　<kbd>空白</kbd> 煞車　<kbd>F</kbd> 上下車　<kbd>I</kbd> 旋鈕 ON／啟動／熄火　<kbd>Tab</kbd> 切換 Lucas／Lucia　<kbd>R</kbd> 呼叫夥伴　<kbd>E</kbd> 聊天　<kbd>Z</kbd><kbd>X</kbd> 退／進檔　<kbd>H</kbd> 喇叭　<kbd>B</kbd> 遠光（大燈全時點亮）　<kbd>Esc</kbd> 選單　滑鼠拖曳轉視角</div>
+  <div class="keys"><kbd>W A S D</kbd> 移動／油門轉向　<kbd>空白</kbd> 煞車　<kbd>F</kbd> 上下車／摸摸狗　<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 給狗零食／丟球／倒飯　<kbd>I</kbd> 旋鈕 ON／啟動／熄火　<kbd>Tab</kbd> 切換 Lucas／Lucia　<kbd>R</kbd> 呼叫夥伴　<kbd>E</kbd> 聊天　<kbd>Z</kbd><kbd>X</kbd> 退／進檔　<kbd>H</kbd> 喇叭　<kbd>B</kbd> 遠光（大燈全時點亮）　<kbd>Esc</kbd> 選單　滑鼠拖曳轉視角</div>
   <div class="fine">本作為原創作品，場景依真實地理資料建構；人物、車輛、商家皆為虛構，與任何真實人物、品牌無關。本作含犯罪與暴力題材。音量與感官設定可於選單調整。<br>地圖資料 © OpenStreetMap 貢獻者（ODbL）｜建物、道路寬度、高程：臺中市政府都市發展局 1/1000 地形圖｜地表掃描材質：ambientCG（CC0）｜電桿位置：台灣電力公司（政府資料開放授權條款-第1版）｜天氣資料 Open-Meteo（CC BY 4.0）｜星表 XHIP（Anderson &amp; Francis 2012）｜人物基底、衣物、髮型：MakeHuman／MPFB2 素材（CC0，已去除原圖上的標誌與文字）｜動作捕捉資料：CMU Graphics Lab Motion Capture Database（mocap.cs.cmu.edu；NSF EIA-0196217）｜three.js、astronomy-engine（MIT）</div>
 </div></div>
 
@@ -126,10 +139,11 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
   <div class="row"><div>語音對話<small>使用裝置內建的臺灣華語語音（自動挑選較自然的聲音，用了哪一個見下方診斷列）；字幕一律顯示</small></div><input type="checkbox" id="oVoice"></div>
   <div class="row"><div>感官友善模式<small>降低環境音與喇叭音量、關閉鏡頭晃動與速度感縮放</small></div><input type="checkbox" id="oSensory"></div>
   <div class="row"><div>自動換檔<small>關閉後以 Z／X 或手把肩鍵手動換檔</small></div><input type="checkbox" id="oAuto"></div>
+  <div id="dogList"></div>
   <div class="row"><div>回到起點<small>卡住時使用</small></div><button class="b" id="reset">重設位置</button></div>
   <button class="b pri" id="resume">繼續</button>
   <div class="fine" id="diag"></div>
 </div></div>
-<script type="module" src="./game.js?v=3e1e72b8e3"></script>
+<script type="module" src="./game.js?v=de0f85805d"></script>
 </body>
 </html>
