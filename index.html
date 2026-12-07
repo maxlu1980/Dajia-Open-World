@@ -56,6 +56,7 @@ html,body{margin:0;height:100%;background:#0b0f14;color:var(--ink);font-family:"
 #tBall{display:none;right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 5 + var(--sab));width:calc(var(--tu) * 14);height:calc(var(--tu) * 14)}
 #tTreat{display:none;right:calc(var(--tu) * 21 + var(--sar));bottom:calc(var(--tu) * 4 + var(--sab));width:calc(var(--tu) * 12);height:calc(var(--tu) * 12)}
 #tMeal{display:none;right:calc(var(--tu) * 36 + var(--sar));bottom:calc(var(--tu) * 6 + var(--sab));width:calc(var(--tu) * 11);height:calc(var(--tu) * 11)}
+#tLeash{display:none;right:calc(var(--tu) * 49.5 + var(--sar));bottom:calc(var(--tu) * 6 + var(--sab));width:calc(var(--tu) * 12);height:calc(var(--tu) * 12)}
 /* the dog nearby: name, how close, how full, how playful */
 #dogc{position:absolute;left:50%;top:calc(100px + var(--sat));transform:translateX(-50%);padding:6px 12px;font-size:12px;line-height:1.45;width:min(240px,60vw);display:none}
 #dogc b{font-size:14px;margin-right:6px}#dogc .lv{color:var(--accent);font-weight:600}
@@ -90,7 +91,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
 @media (pointer:coarse) and (orientation:portrait){#dash{left:calc(12px + var(--sal));bottom:auto;top:calc(154px + var(--sat))}#perf{font-size:9.5px;white-space:normal}#map{width:112px;height:112px}#menuBtn{top:calc(136px + var(--sat))}#obj{top:calc(218px + var(--sat));left:calc(12px + var(--sal));transform:none;max-width:calc(100vw - 80px)}
   /* portrait: the rarer buttons stack on the right, prompt and subtitles sit above the controls (they covered 呼叫 / 切換, owner's photo 12/03) */
   #tGas{bottom:calc(var(--tu) * 4 + var(--sab))}#tBrk{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 23 + var(--sab))}#tSw{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 40 + var(--sab))}#tCall{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 53 + var(--sab))}
-  #tUse{right:calc(var(--tu) * 22 + var(--sar));bottom:calc(var(--tu) * 40 + var(--sab))}#tEng{right:calc(var(--tu) * 18 + var(--sar));bottom:calc(var(--tu) * 55 + var(--sab))}#tBall{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 4 + var(--sab))}#tTreat{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 23 + var(--sab))}#tMeal{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 37 + var(--sab));width:calc(var(--tu) * 12);height:calc(var(--tu) * 12)}#dogc{left:calc(12px + var(--sal));transform:none;top:calc(154px + var(--sat))}#tHorn{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 37 + var(--sab))}#tBeam{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 50 + var(--sab))}#rpmw{width:84px}
+  #tUse{right:calc(var(--tu) * 22 + var(--sar));bottom:calc(var(--tu) * 40 + var(--sab))}#tEng{right:calc(var(--tu) * 18 + var(--sar));bottom:calc(var(--tu) * 55 + var(--sab))}#tBall{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 4 + var(--sab))}#tTreat{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 23 + var(--sab))}#tMeal{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 37 + var(--sab));width:calc(var(--tu) * 12);height:calc(var(--tu) * 12)}#tLeash{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 51.5 + var(--sab))}#dogc{left:calc(12px + var(--sal));transform:none;top:calc(154px + var(--sat))}#tHorn{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 37 + var(--sab))}#tBeam{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 50 + var(--sab))}#rpmw{width:84px}
   #prompt{left:calc(var(--tu) * 4 + var(--sal));transform:none;bottom:calc(var(--tu) * 68 + var(--sab));max-width:calc(100vw - var(--tu) * 8 - var(--sal) - var(--sar));white-space:normal}
   #sub{left:calc(var(--tu) * 4 + var(--sal));transform:none;bottom:calc(var(--tu) * 78 + var(--sab));max-width:calc(100vw - var(--tu) * 22 - var(--sal) - var(--sar));text-align:left}}
 /* phones: no room for the dog's card - its name, level and bond are in the prompt (game.js) and the full numbers in the menu */
@@ -117,7 +118,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
 
 <div id="touch">
   <div id="stick"><div id="knob"></div></div>
-  <button class="tb" id="tGas">油門</button><button class="tb" id="tBrk">煞車</button><button class="tb" id="tUse">上車</button><button class="tb" id="tEng" style="display:none">旋鈕</button><button class="tb" id="tSw">切換</button><button class="tb" id="tCall">呼叫</button><button class="tb" id="tHorn">喇叭</button><button class="tb" id="tBeam">遠光</button><button class="tb" id="tBall">丟球</button><button class="tb" id="tTreat">零食</button><button class="tb" id="tMeal">倒飯</button>
+  <button class="tb" id="tGas">油門</button><button class="tb" id="tBrk">煞車</button><button class="tb" id="tUse">上車</button><button class="tb" id="tEng" style="display:none">旋鈕</button><button class="tb" id="tSw">切換</button><button class="tb" id="tCall">呼叫</button><button class="tb" id="tHorn">喇叭</button><button class="tb" id="tBeam">遠光</button><button class="tb" id="tBall">丟球</button><button class="tb" id="tTreat">零食</button><button class="tb" id="tMeal">倒飯</button><button class="tb" id="tLeash">牽繩</button>
 </div>
 
 <div id="title" class="screen"><div class="card panel">
@@ -144,6 +145,6 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
   <button class="b pri" id="resume">繼續</button>
   <div class="fine" id="diag"></div>
 </div></div>
-<script type="module" src="./game.js?v=4a7fbf1684"></script>
+<script type="module" src="./game.js?v=1d21f2ab33"></script>
 </body>
 </html>
