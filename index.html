@@ -57,6 +57,8 @@ html,body{margin:0;height:100%;background:#0b0f14;color:var(--ink);font-family:"
 #tTreat{display:none;right:calc(var(--tu) * 21 + var(--sar));bottom:calc(var(--tu) * 4 + var(--sab));width:calc(var(--tu) * 12);height:calc(var(--tu) * 12)}
 #tMeal{display:none;right:calc(var(--tu) * 36 + var(--sar));bottom:calc(var(--tu) * 6 + var(--sab));width:calc(var(--tu) * 11);height:calc(var(--tu) * 11)}
 #tLeash{display:none;right:calc(var(--tu) * 49.5 + var(--sar));bottom:calc(var(--tu) * 6 + var(--sab));width:calc(var(--tu) * 12);height:calc(var(--tu) * 12)}
+/* whistling for the dogs: in the biscuit's place - the two are never shown together (a biscuit needs a dog within 3 m, the whistle none) */
+#tWhistle{display:none;right:calc(var(--tu) * 21 + var(--sar));bottom:calc(var(--tu) * 4 + var(--sab));width:calc(var(--tu) * 12);height:calc(var(--tu) * 12)}
 /* the dog nearby: name, how close, how full, how playful */
 #dogc{position:absolute;left:50%;top:calc(100px + var(--sat));transform:translateX(-50%);padding:6px 12px;font-size:12px;line-height:1.45;width:min(240px,60vw);display:none}
 #dogc b{font-size:14px;margin-right:6px}#dogc .lv{color:var(--accent);font-weight:600}
@@ -91,7 +93,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
 @media (pointer:coarse) and (orientation:portrait){#dash{left:calc(12px + var(--sal));bottom:auto;top:calc(154px + var(--sat))}#perf{font-size:9.5px;white-space:normal}#map{width:112px;height:112px}#menuBtn{top:calc(136px + var(--sat))}#obj{top:calc(218px + var(--sat));left:calc(12px + var(--sal));transform:none;max-width:calc(100vw - 80px)}
   /* portrait: the rarer buttons stack on the right, prompt and subtitles sit above the controls (they covered 呼叫 / 切換, owner's photo 12/03) */
   #tGas{bottom:calc(var(--tu) * 4 + var(--sab))}#tBrk{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 23 + var(--sab))}#tSw{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 40 + var(--sab))}#tCall{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 53 + var(--sab))}
-  #tUse{right:calc(var(--tu) * 22 + var(--sar));bottom:calc(var(--tu) * 40 + var(--sab))}#tEng{right:calc(var(--tu) * 18 + var(--sar));bottom:calc(var(--tu) * 55 + var(--sab))}#tBall{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 4 + var(--sab))}#tTreat{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 23 + var(--sab))}#tMeal{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 37 + var(--sab));width:calc(var(--tu) * 12);height:calc(var(--tu) * 12)}#tLeash{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 51.5 + var(--sab))}#dogc{left:calc(12px + var(--sal));transform:none;top:calc(154px + var(--sat))}#tHorn{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 37 + var(--sab))}#tBeam{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 50 + var(--sab))}#rpmw{width:84px}
+  #tUse{right:calc(var(--tu) * 22 + var(--sar));bottom:calc(var(--tu) * 40 + var(--sab))}#tEng{right:calc(var(--tu) * 18 + var(--sar));bottom:calc(var(--tu) * 55 + var(--sab))}#tBall{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 4 + var(--sab))}#tTreat,#tWhistle{right:calc(var(--tu) * 4 + var(--sar));bottom:calc(var(--tu) * 23 + var(--sab))}#tMeal{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 37 + var(--sab));width:calc(var(--tu) * 12);height:calc(var(--tu) * 12)}#tLeash{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 51.5 + var(--sab))}#dogc{left:calc(12px + var(--sal));transform:none;top:calc(154px + var(--sat))}#tHorn{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 37 + var(--sab))}#tBeam{right:auto;left:calc(var(--tu) * 4 + var(--sal));bottom:calc(var(--tu) * 50 + var(--sab))}#rpmw{width:84px}
   #prompt{left:calc(var(--tu) * 4 + var(--sal));transform:none;bottom:calc(var(--tu) * 68 + var(--sab));max-width:calc(100vw - var(--tu) * 8 - var(--sal) - var(--sar));white-space:normal}
   #sub{left:calc(var(--tu) * 4 + var(--sal));transform:none;bottom:calc(var(--tu) * 78 + var(--sab));max-width:calc(100vw - var(--tu) * 22 - var(--sal) - var(--sar));text-align:left}}
 /* phones: no room for the dog's card - its name, level and bond are in the prompt (game.js) and the full numbers in the menu */
@@ -118,7 +120,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
 
 <div id="touch">
   <div id="stick"><div id="knob"></div></div>
-  <button class="tb" id="tGas">油門</button><button class="tb" id="tBrk">煞車</button><button class="tb" id="tUse">上車</button><button class="tb" id="tEng" style="display:none">旋鈕</button><button class="tb" id="tSw">切換</button><button class="tb" id="tCall">呼叫</button><button class="tb" id="tHorn">喇叭</button><button class="tb" id="tBeam">遠光</button><button class="tb" id="tBall">丟球</button><button class="tb" id="tTreat">零食</button><button class="tb" id="tMeal">倒飯</button><button class="tb" id="tLeash">牽繩</button>
+  <button class="tb" id="tGas">油門</button><button class="tb" id="tBrk">煞車</button><button class="tb" id="tUse">上車</button><button class="tb" id="tEng" style="display:none">旋鈕</button><button class="tb" id="tSw">切換</button><button class="tb" id="tCall">呼叫</button><button class="tb" id="tHorn">喇叭</button><button class="tb" id="tBeam">遠光</button><button class="tb" id="tBall">丟球</button><button class="tb" id="tTreat">零食</button><button class="tb" id="tMeal">倒飯</button><button class="tb" id="tLeash">牽繩</button><button class="tb" id="tWhistle">叫狗</button>
 </div>
 
 <div id="title" class="screen"><div class="card panel">
@@ -126,7 +128,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
   <div class="row"><div>畫質<small id="devline">偵測硬體中…</small></div><select id="qsel"><option value="low">省電</option><option value="medium">標準</option><option value="high">高</option><option value="ultra">極致</option></select></div>
   <div class="row"><div>此刻的大甲<small id="nowline">取得即時天氣中…</small></div></div>
   <button class="b pri" id="start">開始</button>
-  <div class="keys"><kbd>W A S D</kbd> 移動／油門轉向　<kbd>空白</kbd> 煞車　<kbd>F</kbd> 上下車／摸摸狗　<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 給狗零食／丟球／倒飯　<kbd>I</kbd> 旋鈕 ON／啟動／熄火　<kbd>Tab</kbd> 切換 Lucas／Lucia　<kbd>R</kbd> 呼叫夥伴　<kbd>E</kbd> 聊天　<kbd>Z</kbd><kbd>X</kbd> 退／進檔　<kbd>H</kbd> 喇叭　<kbd>B</kbd> 遠光（大燈全時點亮）　<kbd>Esc</kbd> 選單　滑鼠拖曳轉視角</div>
+  <div class="keys"><kbd>W A S D</kbd> 移動／油門轉向　<kbd>空白</kbd> 煞車　<kbd>F</kbd> 上下車／摸摸狗　<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd><kbd>5</kbd> 給狗零食／丟球／倒飯／牽繩／吹口哨叫狗　<kbd>I</kbd> 旋鈕 ON／啟動／熄火　<kbd>Tab</kbd> 切換 Lucas／Lucia　<kbd>R</kbd> 呼叫夥伴　<kbd>E</kbd> 聊天　<kbd>Z</kbd><kbd>X</kbd> 退／進檔　<kbd>H</kbd> 喇叭　<kbd>B</kbd> 遠光（大燈全時點亮）　<kbd>Esc</kbd> 選單　滑鼠拖曳轉視角</div>
   <div class="fine">本作為原創作品，場景依真實地理資料建構；人物、車輛、商家皆為虛構，與任何真實人物、品牌無關。本作含犯罪與暴力題材。音量與感官設定可於選單調整。<br>地圖資料 © OpenStreetMap 貢獻者（ODbL）｜建物、道路寬度、高程：臺中市政府都市發展局 1/1000 地形圖｜地表掃描材質：ambientCG（CC0）｜電桿位置：台灣電力公司（政府資料開放授權條款-第1版）｜天氣資料 Open-Meteo（CC BY 4.0）｜星表 XHIP（Anderson &amp; Francis 2012）｜人物基底、衣物、髮型：MakeHuman／MPFB2 素材（CC0，已去除原圖上的標誌與文字）｜動作捕捉資料：CMU Graphics Lab Motion Capture Database（mocap.cs.cmu.edu；NSF EIA-0196217）｜角色語音為電腦合成：BreezyVoice（MediaTek Research，Apache-2.0）與裝置內建語音｜three.js、astronomy-engine（MIT）</div>
 </div></div>
 
@@ -145,6 +147,6 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
   <button class="b pri" id="resume">繼續</button>
   <div class="fine" id="diag"></div>
 </div></div>
-<script type="module" src="./game.js?v=1d21f2ab33"></script>
+<script type="module" src="./game.js?v=8839a461ba"></script>
 </body>
 </html>
